@@ -13,6 +13,7 @@ You write the pages. The rest is handled for you:
 - **Home page**: filled from `lab.config.mts`.
 - **Buttons on every experiment**: *Jump to the procedure* (the first section after Background) and *Lab manual (PDF)* once the manual is set in `lab.config.mts`.
 - **Checklists**: a `<Checklist>` after the Activity and the Task turns a markdown list into boxes students tick. Ticks are saved in the browser, and *Clear all* resets the page for the next section on a shared lab PC.
+- **Pre-lab check**: a `<PreLabQuiz>` at the end of Background turns a numbered markdown list into questions students answer before the lab, with instant feedback: mark the right option with `[x]`, or give a number as `= 2500` (`+- 5` for a tolerance). A blockquote under a question explains the answer once it's found. Answers stay in the browser; nothing is graded or sent.
 - **Board pinout**: set `pinout` in `lab.config.mts` and every experiment page gets a *Pinout* button, at the top and floating in the corner, that opens the board's pinout over the page, plus a Pinout link in the nav. Each board needs two drawings, `public/images/pinout/<key>-top.svg` and `<key>-bottom.svg`, made from the board's own pin and CAD data, and a full page at `setup/pinout.md`. Leave it `null` and nothing appears.
 - **Deploys**: every push to `main` publishes the site with GitHub Pages.
 

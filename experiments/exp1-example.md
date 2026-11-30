@@ -44,6 +44,33 @@ Explain it in plain words, then show it. Tables work well for registers, pins an
 Tips, warnings (`::: warning`) and details blocks (`::: details`) are VitePress containers.
 :::
 
+<!-- A pre-lab check at the end of Background: a numbered list, one question per item. Mark the
+right option with [x]; a blockquote under a question explains the answer once it's found. For a
+number, write a single "= value" option, with "+- tolerance" if it doesn't have to be exact.
+Answers are checked in the browser and nothing is sent anywhere. -->
+
+<PreLabQuiz id="prelab">
+
+1. The button on PC13 is pulled up. What does the pin read while the button is pressed?
+   - 1
+   - [x] 0
+   - It floats
+
+   > The pull-up holds the pin at 1 while the button is open. Pressing it connects the pin to
+   > ground, so it reads 0: the button is *active low*.
+
+2. Which pin drives the LED?
+   - [x] PA5
+   - PC13
+   - PA0
+
+3. A timer counts at 1 MHz. How many counts is 2.5 ms?
+   - = 2500
+
+   > One count is 1 µs, so 2.5 ms is 2500 counts.
+
+</PreLabQuiz>
+
 ## Activity
 
 One Activity per experiment: students build a working program step by step, with all the code

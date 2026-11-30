@@ -10,6 +10,7 @@ import JumpToProcedure from './components/JumpToProcedure.vue'
 import ContinueReading from './components/ContinueReading.vue'
 import ExperimentList from './components/ExperimentList.vue'
 import Checklist from './components/Checklist.vue'
+import PreLabQuiz from './components/PreLabQuiz.vue'
 import PinoutPanel from './components/PinoutPanel.vue'
 
 export default {
@@ -31,5 +32,6 @@ export default {
   enhanceApp({ app }) {
     app.component('ExperimentList', ExperimentList)
     app.component('Checklist', Checklist)
+    app.component('PreLabQuiz', PreLabQuiz)
   },
 } satisfies Theme
