@@ -98,6 +98,18 @@ and the whole program is still one file to fix:
 
 Build, flash, and run.
 
+<!-- A results table: wrap a markdown table in <RecordTable> and every EMPTY cell becomes an input.
+     Cells with text (labels, given values) stay as they are. Values are saved in the browser;
+     "Export CSV" downloads the table and "Clear" empties it. Give each table on a page its own id. -->
+<RecordTable id="activity" title="Activity measurements">
+
+| Measurement | Value | Unit |
+| --- | --- | --- |
+| Blink period, by stopwatch over 10 blinks | | s |
+| `blinks` after one minute | | |
+
+</RecordTable>
+
 <!-- A checklist after the Activity: what every student should have seen and understood. Ticks are
      saved in the browser; "Clear all" unticks every checklist on the page for the next section. -->
 <Checklist id="activity" title="Activity checklist">
