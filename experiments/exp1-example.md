@@ -1,11 +1,11 @@
 ---
-# Experiment pages are named expN-short-name.md: N orders them in the sidebar and the navigator,
+# Experiment pages are named expN-short-name.md: N orders them in the sidebar and the Lab Overview,
 # and the short name becomes the address (/experiments/exp1-example). Keep both once published:
 # students bookmark and share these links.
 title: An Example Experiment
 # Optional: a shorter name for the sidebar
 short: Example Experiment
-# Shown in the Experiment Navigator and in link previews
+# Shown on the Lab Overview card and in link previews
 description: What a finished experiment page looks like. Copy exp2-blank.md to start a new one.
 # Optional: group experiments under a heading in the sidebar, e.g. "Part 1: Assembly"
 # part: "Part 1: Getting started"

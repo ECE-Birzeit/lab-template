@@ -1,5 +1,5 @@
 // Everything about this lab in one place. Edit this file, then write pages in experiments/ and setup/:
-// the sidebar, the Experiment Navigator, the home page, link previews, the favicon and app icons all
+// the sidebar, the Lab Overview, the home page, link previews, the favicon and app icons all
 // follow from it. See README.md.
 import type { DefaultTheme } from 'vitepress'
 
@@ -36,14 +36,11 @@ export default {
   // dashboard counts it. Leave as is.
   analytics: 'G-K834Q72PP9',
 
-  // Three short cards on the home page
-  features: [
-    { title: 'What students build', details: 'One or two sentences on the hardware or software this lab works with.' },
-    { title: 'How the lab runs', details: 'Simulator first, then the board? Individual or in pairs? Say it here.' },
-    { title: 'Works offline', details: 'Install the site from the browser menu and every page, image and code listing opens without internet.' },
-  ],
+  // The home page: a sentence under the lab's name, and what the experiments cover, in one line
+  tagline: 'One sentence on what students do in this lab, shown under its name on the home page.',
+  topics: 'What the experiments cover, in one line.',
 
-  // Experiments that aren't written yet, listed (without a link) in the Experiment Navigator
+  // Experiments that aren't written yet, listed (dimmed, without a link) in the Lab Overview
   planned: [
     { n: 3, title: 'A future experiment', topics: 'What it will cover' },
   ],

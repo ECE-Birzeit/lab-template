@@ -7,7 +7,7 @@ that works offline, with code listings that paste cleanly and its own link previ
 
 You write the pages. The rest is handled for you:
 
-- **Sidebar and Experiment Navigator**: built from the files in `experiments/` and `setup/`. Add a page and it appears, in order.
+- **Sidebar and Lab Overview**: built from the files in `experiments/` and `setup/`. Add a page and it appears, in order.
 - **Link previews**: every experiment gets its own banner (lab code, experiment number and title, in the lab's colour) when the site builds, for WhatsApp, Telegram, Teams and search engines.
 - **Favicon, app icons and site banner**: drawn from the lab's colour on the first build.
 - **Home page**: filled from `lab.config.mts`.
@@ -49,7 +49,7 @@ These keep every lab site the same, so students know their way around any of the
 | Path | What goes there |
 | --- | --- |
 | `experiments/expN-short-name.md` | One page per experiment. `N` orders it; the name becomes its address, `/experiments/expN-short-name`. Don't rename a published page: students bookmark and share these links. |
-| `experiments/index.md` | The Experiment Navigator. Its table is built automatically; write only the intro. |
+| `experiments/index.md` | The Lab Overview. Its cards are built automatically; write only the intro. |
 | `setup/index.md` | The Setup Guide: which tool each experiment needs. |
 | `setup/<tool>.md` | One page per tool or project type. `order:` in its front matter sets its place in the sidebar. |
 | `snippets/` | Code included into pages with `<<< @/snippets/...`, so each listing is one file to fix. |

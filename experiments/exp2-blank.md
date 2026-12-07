@@ -6,7 +6,7 @@ description: One line on what this experiment covers.
 # Second Experiment
 
 Rename this file to exp2-short-name.md and write the experiment, following
-[the example](/experiments/exp1-example). It appears in the sidebar and the Experiment Navigator as
+[the example](/experiments/exp1-example). It appears in the sidebar and the Lab Overview as
 soon as it exists, and gets its own link-preview image when the site builds.
 
 ## Objectives
