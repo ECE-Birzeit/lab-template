@@ -17,7 +17,8 @@ You write the pages. The rest is handled for you:
 - **Math**: write equations in LaTeX, `$f_s / 2$` inline or a `$$ ... $$` block on its own lines. MathJax renders them at build time, so they work offline. A literal dollar sign in prose needs a backslash: `\$50`.
 - **Pre-lab check**: a `<PreLabQuiz>` at the end of Background turns a numbered markdown list into questions students answer before the lab, with instant feedback: mark the right option with `[x]`, or give a number as `= 2500` (`+- 5` for a tolerance). A blockquote under a question explains the answer once it's found. Answers stay in the browser; nothing is graded or sent.
 - **Board pinout**: set `pinout` in `lab.config.mts` and every experiment page gets a *Pinout* button, at the top and floating in the corner, that opens the board's pinout over the page, plus a Pinout link in the nav. Each board needs two drawings, `public/images/pinout/<key>-top.svg` and `<key>-bottom.svg`, made from the board's own pin and CAD data, and a full page at `setup/pinout.md`. Leave it `null` and nothing appears.
-- **Deploys**: every push to `main` publishes the site with GitHub Pages.
+- **Checks**: every pull request is built and tested by the [shared pipeline](https://github.com/ECE-Birzeit/.github/blob/main/PIPELINE.md).
+- **Deploys**: every push to `main` publishes the site with GitHub Pages. For the live check and rollback the other labs have, copy `deploy.yml` and `rollback.yml` from [encs4101](https://github.com/ECE-Birzeit/encs4101/tree/main/.github/workflows) and change the address in both.
 
 ## Start a new lab
 
