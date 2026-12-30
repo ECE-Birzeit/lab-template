@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import lab from '../lab.config.mts'
-import { render } from '../.vitepress/og.mts'
+import { render } from '@ece-birzeit/lab-core/config'
 
 const pub = fileURLToPath(new URL('../public/', import.meta.url))
 const code = lab.code.toUpperCase()

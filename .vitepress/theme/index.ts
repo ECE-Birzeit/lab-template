@@ -3,20 +3,15 @@ import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import './custom.css'
+import {
+  ContinueReading, ExperimentIndex, HomeSections, JumpToProcedure, PinoutPanel, RegisterSW, SiteFooter, counts,
+} from '@ece-birzeit/lab-core/theme'
+import Checklist from '@ece-birzeit/lab-core/theme/components/Checklist.vue'
+import '@ece-birzeit/lab-core/theme/course-icon.css'
+import './custom.css' // after lab-core, so this site's styles win
 
-import RegisterSW from './components/RegisterSW.vue'
-import JumpToProcedure from './components/JumpToProcedure.vue'
-import ContinueReading from './components/ContinueReading.vue'
-import ExperimentIndex from './components/ExperimentIndex.vue'
-import Checklist from './components/Checklist.vue'
 import RecordTable from './components/RecordTable.vue'
 import PreLabQuiz from './components/PreLabQuiz.vue'
-import PinoutPanel from './components/PinoutPanel.vue'
-
-import SiteFooter from './components/SiteFooter.vue'
-import HomeSections from './components/HomeSections.vue'
-import { data as counts } from './counts.data'
 
 type Lab = { code: string; name: string; repo: string; topics: string; manual: string | null; pinout: null | { boards: { label: string }[] }; downloads: { text: string; link: string }[] }
 
@@ -67,7 +62,7 @@ export default {
     return h(DefaultTheme.Layout, null, {
       'home-hero-actions-after': () => h(ContinueReading, { lab, mode: 'card' }),
       'home-features-after': () => h(HomeSections, { items: sections(config) }),
-      'doc-before': () => h(JumpToProcedure),
+      'doc-before': () => h(JumpToProcedure, { pinout: !!pinout?.boards?.length }),
       'layout-bottom': () => [
         h(RegisterSW),
         h(ContinueReading, { lab, mode: 'track' }),
