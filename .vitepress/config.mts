@@ -3,8 +3,7 @@ import { defineConfig } from 'vitepress'
 import { withPwa } from '@vite-pwa/vitepress'
 import { fileURLToPath } from 'node:url'
 import lab from '../lab.config.mts'
-import { linkPreviews } from './og.mts'
-import { all, experimentEdges, sidebar } from './lab.mts'
+import { all, experimentEdges, labVite, linkPreviews, sidebar } from '@ece-birzeit/lab-core/config'
 
 const srcDir = fileURLToPath(new URL('..', import.meta.url))
 const edges = experimentEdges(srcDir)
@@ -13,7 +12,7 @@ const base = process.env.BASE_PATH || '/'
 const short = lab.code.toUpperCase()
 const description = `Step-by-step guides for the ${short} ${lab.name} at Birzeit University.`
 
-// Per-experiment link previews, drawn at build time (see og.mts)
+// Per-experiment link previews, drawn at build time (lab-core)
 const og = linkPreviews({ code: short, name: lab.name, host: lab.host, accent: lab.accent.dark, platform: lab.platform })
 
 // The lab colour as VitePress brand colours: three shades each for the light and dark themes
@@ -46,17 +45,7 @@ export default withPwa(defineConfig({
   srcExclude: ['README.md', 'snippets/**'],
   cleanUrls: true,
 
-  vite: {
-    resolve: {
-      alias: [
-        // "On this page" with foldable sections (theme/components/CollapsibleOutline.vue)
-        {
-          find: /^.*\/VPDocAsideOutline\.vue$/,
-          replacement: fileURLToPath(new URL('./theme/components/CollapsibleOutline.vue', import.meta.url)),
-        },
-      ],
-    },
-  },
+  vite: labVite(),
   lastUpdated: true,
 
   // LaTeX math in any page: $inline$ and $$display$$ blocks, rendered to SVG at build time
@@ -81,7 +70,7 @@ export default withPwa(defineConfig({
 
   // The home page's front matter uses $code, $name, $tagline and the rest (see tokens)
   transformPageData(pageData) {
-    // No Previous page on the first experiment, no Next page on the last (see lab.mts)
+    // No Previous page on the first experiment, no Next page on the last (lab-core)
     edges(pageData)
     if (pageData.frontmatter.layout !== 'home') return
     pageData.frontmatter = fill(pageData.frontmatter)
@@ -115,14 +104,14 @@ export default withPwa(defineConfig({
       { text: 'All labs', link: 'https://birzeit.me/' },
     ],
 
-    // Built from the pages (see lab.mts): adding an experiment or a setup page is the only step
+    // Built from the pages (lab-core): adding an experiment or a setup page is the only step
     sidebar: sidebar(srcDir, { downloads, docs: lab.docs }),
 
     outline: { level: [2, 3] },
     search: { provider: 'local' },
     editLink: { pattern: `https://github.com/${lab.repo}/edit/main/:path`, text: 'Edit this page on GitHub' },
     socialLinks: [{ icon: 'github', link: `https://github.com/${lab.repo}` }],
-    // The footer is theme/components/SiteFooter.vue (home page only)
+    // The footer is SiteFooter, from lab-core (home page only)
   } as any,
 
   // Installable, offline-capable app. The icons are generated from lab.config.mts by scripts/brand.mts.

@@ -88,13 +88,14 @@ and **Task**. `experiments/exp1-example.md` shows each part:
 | --- | --- |
 | `lab.config.mts` | Everything specific to this lab |
 | `.vitepress/config.mts` | The site config, built from `lab.config.mts`; no need to edit |
-| `.vitepress/lab.mts` | Builds the sidebar from the pages; can also keep old addresses working after a page moves |
-| `.vitepress/og.mts` | Draws the link-preview banners at build time |
+| [`lab-core`](https://github.com/ECE-Birzeit/lab-core) | A package with what every lab site shares: the sidebar built from the pages, link-preview banners, offline support, "continue where you left off", the buttons, the Lab Overview cards and the pinout sheet |
 | `scripts/brand.mts` | Draws the favicon, app icons and `og.png` before each build, only when they're missing |
-| `.vitepress/theme/` | Theme tweaks, offline support, "continue where you left off", the navigator table |
+| `.vitepress/theme/` | Puts the lab-core pieces on the page; `custom.css` for style changes, and the pre-lab check and results tables |
 
-`lab.mts`, `og.mts` and the theme are shared with the other lab sites; improve them here and copy
-them across.
+`package.json` pins the lab-core version, so shared code changes only when you update that line. To
+improve something every lab uses, change it in lab-core and publish a release; its README has the
+steps. Once a new lab is live, add it to the list in lab-core's `.github/workflows/test.yml`, so
+changes there are tested with it.
 
 ## License
 
